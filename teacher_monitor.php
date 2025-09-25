@@ -422,6 +422,10 @@ require_login();
 $PAGE->set_title(get_string('teacher_monitor', 'block_teacher_control'));
 $PAGE->set_heading(get_string('teacher_monitor', 'block_teacher_control'));
 
+if(!is_teacher($PAGE->context)) {
+    redirect('/blocks/teacher_control/become_teacher.php');
+}
+
 $PAGE->requires->css('/mod/bacs/main.css');
 
 // Output starts here
