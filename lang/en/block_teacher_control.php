@@ -77,3 +77,22 @@ $string['already_added'] = 'Already added';
 $string['add_whole_course'] = 'Add whole course';
 $string['add_contest'] = 'Add contest';
 $string['composite_monitor_title'] = 'Composite Monitor';
+
+// Become teacher strings
+$string['become_teacher'] = 'Become teacher';
+$string['already_teacher'] = 'You are already a teacher.';
+$string['application_description'] = 'Here you can leave an application to get teacher rights.';
+$string['additional_info'] = 'Additional information:';
+$string['submit_application'] = 'Submit application';
+$string['application_sent'] = 'Your application has been successfully submitted.';
+$string['no_active_applications'] = 'No active applications.';
+$string['back'] = 'Back';
+$string['from_user'] = 'From';
+$string['at_time'] = 'at';
+$string['accept'] = 'Accept';
+$string['reject'] = 'Reject';
+$string['application_not_found'] = 'Application not found.';
+$string['application_accepted'] = 'Application accepted';
+$string['application_rejected'] = 'Application rejected.';
+$string['you_have_teacher_rights'] = 'You have teacher rights.';
+$string['application_under_review'] = 'Your application is under review.';
