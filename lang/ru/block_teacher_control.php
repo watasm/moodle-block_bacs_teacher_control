@@ -77,3 +77,12 @@ $string['already_added'] = 'Уже добавлен';
 $string['add_whole_course'] = 'Добавить весь курс';
 $string['add_contest'] = 'Добавить контест';
 $string['composite_monitor_title'] = 'Составной монитор';
+
+// Become teacher strings
+$string['become_teacher'] = 'Стать учителем';
+$string['become_teacher_description'] = 'Стать учителем';
+$string['become_teacher_button'] = 'Стать учителем';
+$string['become_teacher_success'] = 'Вы стали учителем';
+$string['become_teacher_error'] = 'Вы не являетесь учителем';
+$string['become_teacher_error_description'] = 'Вы не являетесь учителем';
+$string['become_teacher_error_description_2'] = 'Вы не являетесь учителем';

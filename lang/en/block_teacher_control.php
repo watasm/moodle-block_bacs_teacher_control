@@ -77,3 +77,12 @@ $string['already_added'] = 'Already added';
 $string['add_whole_course'] = 'Add whole course';
 $string['add_contest'] = 'Add contest';
 $string['composite_monitor_title'] = 'Composite Monitor';
+
+// Become teacher strings
+$string['become_teacher'] = 'Become teacher';
+$string['become_teacher_description'] = 'Become a teacher';
+$string['become_teacher_button'] = 'Become a teacher';
+$string['become_teacher_success'] = 'You are now a teacher';
+$string['become_teacher_error'] = 'You are not a teacher';
+$string['become_teacher_error_description'] = 'You are not a teacher';
+$string['become_teacher_error_description_2'] = 'You are not a teacher';

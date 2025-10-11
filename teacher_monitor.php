@@ -69,6 +69,7 @@ function all_courses() {
 
 
 function print_nav_menu() {
+    global $DB;
     print '<script type="text/javascript">
         function teacher_monitor_open_tab(tab_name){
             "use strict";
@@ -79,6 +80,8 @@ function print_nav_menu() {
             var enrols_header = document.getElementById("tm_tab_enrols_header");
             var attendance_content = document.getElementById("tm_tab_attendance_content");
             var attendance_header = document.getElementById("tm_tab_attendance_header");
+            var become_teacher_content = document.getElementById("tm_tab_become_teacher_content");
+            var become_teacher_header = document.getElementById("tm_tab_become_teacher_header");
 
             
             if (tab_name == "activity") {
@@ -97,12 +100,14 @@ function print_nav_menu() {
                 enrols_content.style.display = "none";
             }
 
-            if (tab_name == "attendance") {
-                attendance_header.classList.add("active");
-                attendance_content.style.display = "block";
-            } else {
-                attendance_header.classList.remove("active");
-                attendance_content.style.display = "none";
+            if(attendance_header) {
+                if (tab_name == "attendance") {
+                    attendance_header.classList.add("active");
+                    attendance_content.style.display = "block";
+                } else {
+                    attendance_header.classList.remove("active");
+                    attendance_content.style.display = "none";
+                }
             }
         }
         </script>';
@@ -112,7 +117,7 @@ function print_nav_menu() {
     $activity_string = "'activity'";
     $enrols_string = "'enrols'";
     $attendance_string = "'attendance'";
-
+    $become_teacher_string = "'become_teacher'";
     print '<li class="nav-item" style="cursor: pointer;"
         onclick="teacher_monitor_open_tab('.$activity_string.')">
         <a id="tm_tab_activity_header" class="nav-link"> 
@@ -172,8 +177,28 @@ function print_nav_menu() {
             ' . get_string('composite_monitor', 'block_teacher_control') . '
         </a>
     </li>';
+
+    if (is_admin()) {
+        $applications = $DB->get_records('becometeacher');
+        $application_number = count($applications);
+
+        print '<li class="nav-item" style="cursor: pointer;"
+        onclick="teacher_monitor_open_tab('.$become_teacher_string.')">
+        <a id="tm_tab_become_teacher_header" class="nav-link" href="/blocks/teacher_control/become_teacher.php">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-plus" viewBox="0 0 16 16">
+                <path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H1s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C9.516 10.68 8.289 10 6 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/>
+            </svg>
+            ' . get_string('become_teacher', 'block_teacher_control') . '
+            ' . ($application_number > 0 ? '<span id="tm_tab_become_teacher_header_ainfo" style="color: red;">' . $application_number . '</span>' : '') . '
+        </a>
+        
+        </li>';
+    }
+
     print '</ul>';
 }
+
+
 
 function print_students_activity() {
     global $USER, $DB, $now;
@@ -455,6 +480,9 @@ print '</div>';
 print '<div id="tm_tab_attendance_content">';
 print_plugin('block_bacs_attendance_list', function() {});
 
+print '</div>';
+
+print '<div id="tm_tab_become_teacher_content">';
 print '</div>';
 
 print '<script type="text/javascript">

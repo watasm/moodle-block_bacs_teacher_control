@@ -1,20 +1,23 @@
 <?php
 
-function is_admin() {
+function is_admin()
+{
     global $DB, $USER;
 
     $systemcontext = context_system::instance();
     return has_capability('moodle/course:delete', $systemcontext);
 }
 
-function is_teacher() {
+function is_teacher()
+{
     global $DB, $USER;
 
     $systemcontext = context_system::instance();
     return has_capability('moodle/course:create', $systemcontext);
 }
 
-function print_send_form() {
+function print_send_form()
+{
     global $_POST, $DB, $USER;
 
     print '<form enctype="multipart/form-data" method="POST">
@@ -25,8 +28,14 @@ function print_send_form() {
     </form>';
 }
 
-function print_send_application() {
+function print_send_application()
+{
     global $_POST, $DB, $USER;
+
+    if (is_teacher()) {
+        print '<div class="alert alert-danger"><p>Вы уже являетесь учителем.</p></div>';
+        return;
+    }
 
     $now = time();
 
@@ -39,29 +48,30 @@ function print_send_application() {
     print "Ваша заявка успешно отправлена.";
 }
 
-function print_list_applications() {
+function print_list_applications()
+{
     global $_POST, $DB, $USER;
 
     $applications = $DB->get_records('becometeacher');
 
     if (count($applications) == 0) {
-        print 'Нет активных заявок.';
+        print '<div class="alert alert-info"><p>Нет активных заявок.</p></div><div><a href="/blocks/teacher_control/teacher_monitor.php"><button class="btn">Назад</button></a></div>';
     } else {
         foreach ($applications as $application) {
             $cur_user = $DB->get_record('user', array('id' => $application->user_id));
             print "<div style='margin-bottom: 20px; border-bottom: 2px solid silver;'>
                 <p> От
                     <a href='/user/view.php?id=$cur_user->id'>$cur_user->firstname $cur_user->lastname</a>
-                     в ".userdate($application->submit_time,"%d %B %Y (%A) %H:%M:%S").":
+                     в " . userdate($application->submit_time, "%d %B %Y (%A) %H:%M:%S") . ":
                 </p>
                 <p>
-                    <textarea style='width: 95%;' rows='10'>".htmlspecialchars($application->info)."</textarea>
+                    <span style='width: 95%;' rows='10'>" . htmlspecialchars($application->info) . "</span>
                 </p>
                 <p>
-                    <a href='/becometeacher.php?id=$application->id&accept=true'>
+                    <a href='/blocks/teacher_control/become_teacher.php?id=$application->id&accept=true'>
                         <button class='btn btn-success'>Принять</button>
                     </a>
-                    <a href='/becometeacher.php?id=$application->id&accept=false'>
+                    <a href='/blocks/teacher_control/become_teacher.php?id=$application->id&accept=false'>
                         <button class='btn btn-danger'>Отклонить</button>
                     </a>
                 </p>
@@ -70,12 +80,24 @@ function print_list_applications() {
     }
 }
 
-function print_manage_application($application_id) {
+function print_manage_application($application_id)
+{
     global $_POST, $DB, $USER;
 
     $application_accept = required_param('accept', PARAM_BOOL);
 
-    $application = $DB->get_record('becometeacher', array('id' => $application_id), '*', MUST_EXIST);
+    try {
+
+        $application = $DB->get_record('becometeacher', array('id' => $application_id), '*', MUST_EXIST);
+    } catch (Exception $e) {
+        print '<div class="alert alert-danger">
+            <p>Заявка не найдена.</p>
+            <a href="/blocks/teacher_control/teacher_monitor.php">
+                <button class="btn">Назад</button>
+            </a>
+        </div>';
+        return;
+    }
 
     $transaction = $DB->start_delegated_transaction();
 
@@ -83,31 +105,22 @@ function print_manage_application($application_id) {
         $coursecreator_role = $DB->get_record('role', array('shortname' => 'coursecreator'));
         $systemcontext = context_system::instance();
 
-        $record = new stdClass();
-        $record->roleid = $coursecreator_role->id;
-        $record->contextid = $systemcontext->id;
-        $record->userid = $application->user_id;
-        $record->timemodified = time();
-        $record->modifierid = $USER->id;
-        $record->itemid = 0;
-        $record->sortorder = 0;
-
-        $DB->insert_record('role_assignments', $record);
+        role_assign($coursecreator_role->id, $application->user_id, $systemcontext->id);
         $DB->delete_records('becometeacher', array('id' => $application_id));
-        print 'Заявка принята';
+        print '<div class="alert alert-success"><p>Заявка принята</p></div>';
     } else {
         $DB->delete_records('becometeacher', array('id' => $application_id));
-        print 'Заявка отклонена.';
+        print '<div class="alert alert-danger"><p>Заявка отклонена.</p></div>';
     }
 
     $transaction->allow_commit();
 
-    print '<p><a href="becometeacher.php"><button class="btn">Назад</button></a></p>';
+    print '<p><a href="/blocks/teacher_control/become_teacher.php"><button class="btn">Назад</button></a></p>';
 }
 
-require_once(dirname(__FILE__).'/../../config.php');
-require_once(dirname(__FILE__).'/../../mod/bacs/utils.php');
-require_once(dirname(__FILE__).'/../../mod/bacs/locale_utils.php');
+require_once(dirname(__FILE__) . '/../../config.php');
+require_once(dirname(__FILE__) . '/../../mod/bacs/utils.php');
+require_once(dirname(__FILE__) . '/../../mod/bacs/locale_utils.php');
 
 
 /// Print the page header
@@ -129,7 +142,6 @@ $now = time();
 
 if (is_admin()) {
     $application_id = optional_param('id', -1, PARAM_INT);
-
     if ($application_id > -1) {
         print_manage_application($application_id);
     } else {

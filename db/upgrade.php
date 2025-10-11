@@ -23,7 +23,10 @@ function xmldb_block_teacher_control_upgrade($oldversion) {
         $dbman->create_table($table);
         }
 
-        upgrade_block_savepoint(true, 2025092510, 'teacher_control');
+        upgrade_block_savepoint(true, 2025101100, 'teacher_control');
     }
+
+    upgrade_block_savepoint(true, 2025101100, 'teacher_control');
+
 
 }
