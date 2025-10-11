@@ -80,9 +80,19 @@ $string['composite_monitor_title'] = 'Monitor Compuesto';
 
 // Become teacher strings
 $string['become_teacher'] = 'Convertirse en profesor';
-$string['become_teacher_description'] = 'Convertirse en profesor';
-$string['become_teacher_button'] = 'Convertirse en profesor';
-$string['become_teacher_success'] = 'Ahora es profesor';
-$string['become_teacher_error'] = 'No es profesor';
-$string['become_teacher_error_description'] = 'No es profesor';
-$string['become_teacher_error_description_2'] = 'No es profesor';
+$string['already_teacher'] = 'Ya eres profesor.';
+$string['application_description'] = 'Aquí puede dejar una solicitud para obtener derechos de profesor.';
+$string['additional_info'] = 'Información adicional:';
+$string['submit_application'] = 'Enviar solicitud';
+$string['application_sent'] = 'Su solicitud ha sido enviada exitosamente.';
+$string['no_active_applications'] = 'No hay solicitudes activas.';
+$string['back'] = 'Atrás';
+$string['from_user'] = 'De';
+$string['at_time'] = 'a las';
+$string['accept'] = 'Aceptar';
+$string['reject'] = 'Rechazar';
+$string['application_not_found'] = 'Solicitud no encontrada.';
+$string['application_accepted'] = 'Solicitud aceptada';
+$string['application_rejected'] = 'Solicitud rechazada.';
+$string['you_have_teacher_rights'] = 'Tiene derechos de profesor.';
+$string['application_under_review'] = 'Su solicitud está siendo revisada.';

@@ -80,9 +80,19 @@ $string['composite_monitor_title'] = 'Composite Monitor';
 
 // Become teacher strings
 $string['become_teacher'] = 'Become teacher';
-$string['become_teacher_description'] = 'Become a teacher';
-$string['become_teacher_button'] = 'Become a teacher';
-$string['become_teacher_success'] = 'You are now a teacher';
-$string['become_teacher_error'] = 'You are not a teacher';
-$string['become_teacher_error_description'] = 'You are not a teacher';
-$string['become_teacher_error_description_2'] = 'You are not a teacher';
+$string['already_teacher'] = 'You are already a teacher.';
+$string['application_description'] = 'Here you can leave an application to get teacher rights.';
+$string['additional_info'] = 'Additional information:';
+$string['submit_application'] = 'Submit application';
+$string['application_sent'] = 'Your application has been successfully submitted.';
+$string['no_active_applications'] = 'No active applications.';
+$string['back'] = 'Back';
+$string['from_user'] = 'From';
+$string['at_time'] = 'at';
+$string['accept'] = 'Accept';
+$string['reject'] = 'Reject';
+$string['application_not_found'] = 'Application not found.';
+$string['application_accepted'] = 'Application accepted';
+$string['application_rejected'] = 'Application rejected.';
+$string['you_have_teacher_rights'] = 'You have teacher rights.';
+$string['application_under_review'] = 'Your application is under review.';

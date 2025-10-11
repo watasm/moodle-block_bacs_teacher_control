@@ -20,11 +20,15 @@ function print_send_form()
 {
     global $_POST, $DB, $USER;
 
+    $description = get_string('application_description', 'block_teacher_control');
+    $additional_info = get_string('additional_info', 'block_teacher_control');
+    $submit_button = get_string('submit_application', 'block_teacher_control');
+
     print '<form enctype="multipart/form-data" method="POST">
-        <p>Здесь вы можете оставить заявку на получение прав учителя.</p>
-        <p>Дополнительная информация:</p>
+        <p>' . $description . '</p>
+        <p>' . $additional_info . '</p>
         <textarea style="width: 90%" class="form-control" rows="10" name="info"></textarea>
-        <p><button type="submit" class="btn btn-success">Отправить заявку</button></p>
+        <p><button type="submit" class="btn btn-success">' . $submit_button . '</button></p>
     </form>';
 }
 
@@ -33,7 +37,8 @@ function print_send_application()
     global $_POST, $DB, $USER;
 
     if (is_teacher()) {
-        print '<div class="alert alert-danger"><p>Вы уже являетесь учителем.</p></div>';
+        $message = get_string('already_teacher', 'block_teacher_control');
+        print '<div class="alert alert-danger"><p>' . $message . '</p></div>';
         return;
     }
 
@@ -45,7 +50,7 @@ function print_send_application()
     $record->submit_time = $now;
 
     $DB->insert_record('becometeacher', $record);
-    print "Ваша заявка успешно отправлена.";
+    print get_string('application_sent', 'block_teacher_control');
 }
 
 function print_list_applications()
@@ -55,24 +60,31 @@ function print_list_applications()
     $applications = $DB->get_records('becometeacher');
 
     if (count($applications) == 0) {
-        print '<div class="alert alert-info"><p>Нет активных заявок.</p></div><div><a href="/blocks/teacher_control/teacher_monitor.php"><button class="btn">Назад</button></a></div>';
+        $no_applications = get_string('no_active_applications', 'block_teacher_control');
+        $back_button = get_string('back', 'block_teacher_control');
+        print '<div class="alert alert-info"><p>' . $no_applications . '</p></div><div><a href="/blocks/teacher_control/teacher_monitor.php"><button class="btn">' . $back_button . '</button></a></div>';
     } else {
+        $from_user = get_string('from_user', 'block_teacher_control');
+        $at_time = get_string('at_time', 'block_teacher_control');
+        $accept_button = get_string('accept', 'block_teacher_control');
+        $reject_button = get_string('reject', 'block_teacher_control');
+
         foreach ($applications as $application) {
             $cur_user = $DB->get_record('user', array('id' => $application->user_id));
             print "<div style='margin-bottom: 20px; border-bottom: 2px solid silver;'>
-                <p> От
+                <p> $from_user
                     <a href='/user/view.php?id=$cur_user->id'>$cur_user->firstname $cur_user->lastname</a>
-                     в " . userdate($application->submit_time, "%d %B %Y (%A) %H:%M:%S") . ":
+                     $at_time " . userdate($application->submit_time, "%d %B %Y (%A) %H:%M:%S") . ":
                 </p>
                 <p>
                     <span style='width: 95%;' rows='10'>" . htmlspecialchars($application->info) . "</span>
                 </p>
                 <p>
                     <a href='/blocks/teacher_control/become_teacher.php?id=$application->id&accept=true'>
-                        <button class='btn btn-success'>Принять</button>
+                        <button class='btn btn-success'>$accept_button</button>
                     </a>
                     <a href='/blocks/teacher_control/become_teacher.php?id=$application->id&accept=false'>
-                        <button class='btn btn-danger'>Отклонить</button>
+                        <button class='btn btn-danger'>$reject_button</button>
                     </a>
                 </p>
             </div>";
@@ -90,10 +102,12 @@ function print_manage_application($application_id)
 
         $application = $DB->get_record('becometeacher', array('id' => $application_id), '*', MUST_EXIST);
     } catch (Exception $e) {
+        $not_found = get_string('application_not_found', 'block_teacher_control');
+        $back_button = get_string('back', 'block_teacher_control');
         print '<div class="alert alert-danger">
-            <p>Заявка не найдена.</p>
+            <p>' . $not_found . '</p>
             <a href="/blocks/teacher_control/teacher_monitor.php">
-                <button class="btn">Назад</button>
+                <button class="btn">' . $back_button . '</button>
             </a>
         </div>';
         return;
@@ -107,15 +121,18 @@ function print_manage_application($application_id)
 
         role_assign($coursecreator_role->id, $application->user_id, $systemcontext->id);
         $DB->delete_records('becometeacher', array('id' => $application_id));
-        print '<div class="alert alert-success"><p>Заявка принята</p></div>';
+        $accepted = get_string('application_accepted', 'block_teacher_control');
+        print '<div class="alert alert-success"><p>' . $accepted . '</p></div>';
     } else {
         $DB->delete_records('becometeacher', array('id' => $application_id));
-        print '<div class="alert alert-danger"><p>Заявка отклонена.</p></div>';
+        $rejected = get_string('application_rejected', 'block_teacher_control');
+        print '<div class="alert alert-danger"><p>' . $rejected . '</p></div>';
     }
 
     $transaction->allow_commit();
 
-    print '<p><a href="/blocks/teacher_control/become_teacher.php"><button class="btn">Назад</button></a></p>';
+    $back_button = get_string('back', 'block_teacher_control');
+    print '<p><a href="/blocks/teacher_control/become_teacher.php"><button class="btn">' . $back_button . '</button></a></p>';
 }
 
 require_once(dirname(__FILE__) . '/../../config.php');
@@ -125,11 +142,12 @@ require_once(dirname(__FILE__) . '/../../mod/bacs/locale_utils.php');
 
 /// Print the page header
 $PAGE->set_context(context_system::instance());
-$PAGE->set_url('/blocks/teacher_control/becometeacher.php', array());
+$PAGE->set_url('/blocks/teacher_control/become_teacher.php', array());
 
 require_login();
-$PAGE->set_title('Стать учителем');
-$PAGE->set_heading('Стать учителем');
+$page_title = get_string('become_teacher', 'block_teacher_control');
+$PAGE->set_title($page_title);
+$PAGE->set_heading($page_title);
 
 // Output starts here
 echo $OUTPUT->header();
@@ -148,9 +166,9 @@ if (is_admin()) {
         print_list_applications();
     }
 } elseif (is_teacher()) {
-    print "У вас есть права учителя.";
+    print get_string('you_have_teacher_rights', 'block_teacher_control');
 } elseif ($DB->record_exists('becometeacher', array('user_id' => $USER->id))) {
-    print "Ваша заявка рассматривается.";
+    print get_string('application_under_review', 'block_teacher_control');
 } elseif ($_SERVER["REQUEST_METHOD"] == "POST") {
     print_send_application();
 } else {

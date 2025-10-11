@@ -80,9 +80,19 @@ $string['composite_monitor_title'] = 'Составной монитор';
 
 // Become teacher strings
 $string['become_teacher'] = 'Стать учителем';
-$string['become_teacher_description'] = 'Стать учителем';
-$string['become_teacher_button'] = 'Стать учителем';
-$string['become_teacher_success'] = 'Вы стали учителем';
-$string['become_teacher_error'] = 'Вы не являетесь учителем';
-$string['become_teacher_error_description'] = 'Вы не являетесь учителем';
-$string['become_teacher_error_description_2'] = 'Вы не являетесь учителем';
+$string['already_teacher'] = 'Вы уже являетесь учителем.';
+$string['application_description'] = 'Здесь вы можете оставить заявку на получение прав учителя.';
+$string['additional_info'] = 'Дополнительная информация:';
+$string['submit_application'] = 'Отправить заявку';
+$string['application_sent'] = 'Ваша заявка успешно отправлена.';
+$string['no_active_applications'] = 'Нет активных заявок.';
+$string['back'] = 'Назад';
+$string['from_user'] = 'От';
+$string['at_time'] = 'в';
+$string['accept'] = 'Принять';
+$string['reject'] = 'Отклонить';
+$string['application_not_found'] = 'Заявка не найдена.';
+$string['application_accepted'] = 'Заявка принята';
+$string['application_rejected'] = 'Заявка отклонена.';
+$string['you_have_teacher_rights'] = 'У вас есть права учителя.';
+$string['application_under_review'] = 'Ваша заявка рассматривается.';
